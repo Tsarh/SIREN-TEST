@@ -1,0 +1,23 @@
+{
+  "name": "prospection-pipeline",
+  "version": "1.0.0",
+  "description": "Pipeline de prospection automatisée — JVN Lab test technique",
+  "main": "src/index.js",
+  "scripts": {
+    "setup": "node src/db/migrate.js",
+    "seed": "node src/db/seed.js",
+    "collect": "node src/collect/enrichSiren.js",
+    "clean": "node src/clean/cleanContacts.js",
+    "worker": "node src/workers/sendWorker.js",
+    "demo": "node src/index.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "dotenv": "^16.4.5",
+    "nodemailer": "^6.9.13",
+    "sql.js": "^1.14.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
